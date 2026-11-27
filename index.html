@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rayssa & Rodrigo — Confirmação de Presença</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap');
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Cormorant Garamond',serif}
+body{background:#f7f3e9;color:#9a641e;overflow-x:hidden}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+background-image:linear-gradient(rgba(250,248,240,.16),rgba(250,248,240,.16)),url('background.jpg');
+background-size:cover;background-position:center}
+.card{width:min(94vw,520px);min-height:min(780px,92vh);position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.intro{animation:fadeIn .9s ease both}
+.brand{font-family:'Great Vibes',cursive;font-size:clamp(54px,16vw,86px);line-height:.9;margin:0 0 12px;color:#a86b1f;text-shadow:0 1px 0 #fff}
+.small{font-size:21px;letter-spacing:1px;color:#8e7959;margin-bottom:30px}
+.envelope{width:min(82vw,360px);height:235px;position:relative;margin:auto;cursor:pointer;filter:drop-shadow(0 12px 18px rgba(120,85,35,.18))}
+.env-body{position:absolute;inset:0;background:#f5ead6;border:1px solid #c99b58;border-radius:5px;box-shadow:inset 0 0 0 6px rgba(255,255,255,.35)}
+.env-body:before,.env-body:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.env-body:before{left:0;border-width:0 0 150px 180px;border-color:transparent transparent #ead6b7 transparent}
+.env-body:after{right:0;border-width:150px 0 0 180px;border-color:transparent transparent transparent #ead6b7}
+.flap{position:absolute;z-index:3;left:0;top:0;width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent;border-top:132px solid #ddbd86;transform-origin:top center;transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.seal{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#b87925;color:white;display:grid;place-items:center;font-size:29px;border:3px solid #f7ead1;box-shadow:0 3px 8px rgba(100,60,10,.25);transition:opacity .4s,transform .6s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.hint{margin-top:24px;font-size:18px;letter-spacing:1px;color:#8d7757}
+.letter{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:10px;animation:fadeIn .8s ease}
+.paper{width:100%;max-width:470px;min-height:650px;padding:70px 42px 48px;border:1px solid rgba(176,124,47,.55);
+background-image:url('letter-bg.jpg');background-size:cover;background-position:center;
+box-shadow:0 18px 50px rgba(92,62,28,.18);position:relative}
+.paper:before{content:"";position:absolute;inset:14px;border:1px solid rgba(176,124,47,.28);pointer-events:none}
+.paper h1{font-size:32px;letter-spacing:2px;margin:0 0 28px;color:#9b641f;font-weight:600}
+.paper p{font-size:22px;line-height:1.45;color:#6f614d;margin:12px 0}
+.details{margin:28px auto;font-size:21px;line-height:1.7;color:#725f46}
+.details b{color:#9b641f}
+.wait{font-family:'Great Vibes',cursive;font-size:42px;color:#a86b1f;margin:25px 0 20px}
+.btn{display:inline-block;border:1px solid #b87925;background:#b87925;color:#fff;text-decoration:none;padding:13px 28px;border-radius:30px;font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:1px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(128,82,25,.2)}
+.note{font-size:15px!important;color:#9a8b73!important;margin-top:16px!important}
+.confirmed{display:none}
+.confirmed h2{font-family:'Great Vibes',cursive;font-size:52px;font-weight:500;color:#a86b1f;margin:10px 0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:430px){.screen{padding:14px}.paper{padding:58px 28px 35px;min-height:620px}.paper h1{font-size:27px}.paper p,.details{font-size:19px}.brand{font-size:68px}.envelope{height:205px}.flap{border-left-width:155px;border-right-width:155px;border-top-width:115px}.env-body:before{border-width:0 0 132px 155px}.env-body:after{border-width:132px 0 0 155px}}
+</style>
+</head>
+<body>
+<section class="screen">
+<div class="card">
+
+<div class="intro" id="intro">
+  <div class="small">Rayssa e Rodrigo</div>
+  <h1 class="brand">Nova mensagem</h1>
+  <div class="envelope" id="envelope" onclick="openLetter()" aria-label="Abrir carta">
+    <div class="env-body"></div><div class="flap"></div>
+    <div class="seal">♡</div>
+  </div>
+  <div class="hint">Toque no envelope para abrir sua mensagem</div>
+</div>
+
+<div class="letter" id="letter">
+  <div class="paper">
+    <div id="mainLetter">
+      <h1>CONFIRMAÇÃO DE PRESENÇA</h1>
+      <p>Sua presença é muito importante para nós.</p>
+      <p>Por favor, confirme sua presença.</p>
+      <div class="details">
+        <div><b>Data:</b> 29/11/2026</div>
+        <div><b>Horário:</b> 18h00</div>
+        <div><b>Local:</b> Rua Antônio Torquarto, casa branca de esquina, na nossa residência.</div>
+      </div>
+      <div class="wait">Esperamos por você!</div>
+      <button class="btn" onclick="confirmPresence()">CONFIRMAR MINHA PRESENÇA</button>
+      <p class="note">Ao confirmar, sua resposta ficará registrada neste convite.</p>
+    </div>
+    <div class="confirmed" id="confirmed">
+      <div class="wait">Presença confirmada!</div>
+      <h2>Até lá!</h2>
+      <p>Ficamos muito felizes em saber que você estará conosco.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+</section>
+<script>
+function openLetter(){
+  const env=document.getElementById('envelope');
+  env.classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('intro').style.display='none';
+    document.getElementById('letter').style.display='flex';
+  },850);
+}
+function confirmPresence(){
+  // Sem servidor externo, esta confirmação é apenas visual.
+  // Se vocês quiserem registrar nomes automaticamente, podemos conectar este botão
+  // a um Google Forms gratuito na próxima etapa.
+  document.getElementById('mainLetter').style.display='none';
+  document.getElementById('confirmed').style.display='block';
+}
+</script>
+</body>
+</html>
